@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💝강현아 1주년 축하해!</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poor+Story&display=swap');
+
+    body, button, p, h1, h2, h3, h4, span, textarea, div, input {
+      font-family: 'Poor Story', 'Comic Sans MS', sans-serif !important;
+    }
+
+    body {
+      background-color: #FAF5EB;
+      color: #634E45;
+    }
+
+    .diary-panel {
+      background-color: #ffffff;
+      border: 2.5px solid #CBB5A1;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px -6px rgba(99, 78, 69, 0.06);
+    }
+    
+    .gumball {
+      border-radius: 50%;
+      position: absolute;
+      box-shadow: inset -3px -3px 6px rgba(0,0,0,0.15), 1px 2px 4px rgba(99, 78, 69, 0.12);
+      border: 1.5px solid rgba(99, 78, 69, 0.15);
+      width: 2.5rem;
+      height: 2.5rem;
+      transform: translate(-50%, 0);
+      transform-origin: center center;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translate(-50%, 0) translateY(0) rotate(var(--rot)); }
+      50% { transform: translate(-50%, 0) translateY(-6px) rotate(calc(var(--rot) + 8deg)); }
+    }
+    .float-capsule {
+      animation: gentleFloat 3.8s infinite ease-in-out;
+    }
+
+    @keyframes capsuleWiggle {
+      0%, 100% { transform: translate(-50%, 0) translate(0, 0) rotate(var(--rot)); }
+      15% { transform: translate(-50%, 0) translate(var(--tx1), var(--ty1)) rotate(calc(var(--rot) - 45deg)); }
+      30% { transform: translate(-50%, 0) translate(var(--tx2), var(--ty2)) rotate(calc(var(--rot) + 50deg)); }
+      45% { transform: translate(-50%, 0) translate(var(--tx3), var(--ty3)) rotate(calc(var(--rot) - 30deg)); }
+      60% { transform: translate(-50%, 0) translate(var(--tx4), var(--ty4)) rotate(calc(var(--rot) + 25deg)); }
+      75% { transform: translate(-50%, 0) translate(var(--tx5), var(--ty5)) rotate(calc(var(--rot) - 15deg)); }
+      90% { transform: translate(-50%, 0) translate(2px, -1px) rotate(calc(var(--rot) + 8deg)); }
+    }
+    .wiggle-capsule {
+      animation: capsuleWiggle 0.65s ease-in-out infinite !important;
+    }
+
+    @keyframes machineJoy {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      30% { transform: translateY(-5px) rotate(-1.5deg); }
+      65% { transform: translateY(3px) rotate(1.5deg); }
+    }
+    .joy-shake {
+      animation: machineJoy 0.45s ease-in-out;
+    }
+
+    @keyframes leverTurn {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(180deg); }
+    }
+    .rotate-lever {
+      animation: leverTurn 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    @keyframes capsuleDrop {
+      0% { transform: translateY(-80px) scale(0.3) rotate(0deg); opacity: 0; }
+      50% { transform: translateY(0) scale(1.15) rotate(120deg); opacity: 1; }
+      75% { transform: translateY(-6px) scale(0.95) rotate(200deg); }
+      100% { transform: translateY(0) scale(1) rotate(360deg); }
+    }
+    .capsule-drop {
+      animation: capsuleDrop 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.15) forwards;
+    }
+    
+    .masking-tape-small {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%) rotate(5deg);
+      width: 30px;
+      height: 8px;
+      background-color: rgba(253, 201, 207, 0.7);
+      z-index: 20;
+      border-radius: 2px;
+    }
+
+    .cake-surface { border-radius: 50%; box-shadow: inset 0 -4px 10px rgba(0,0,0,0.06); }
+    
+    .flame {
+      animation: flicker 0.6s infinite alternate;
+      background: radial-gradient(ellipse at center, #FFD700 0%, #FF8C00 60%, transparent 100%);
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 12px #FF8C00, 0 0 20px #FFD700;
+      transform-origin: bottom center;
+    }
+    @keyframes flicker {
+      0% { transform: scale(1) rotate(-2deg); opacity: 0.9; }
+      100% { transform: scale(1.05) rotate(2deg); opacity: 1; }
+    }
+    .flame.blown-out {
+      animation: fadeOutSmoke 1.5s forwards;
+    }
+    @keyframes fadeOutSmoke {
+      0% { opacity: 1; transform: translateY(0) scale(1); background: rgba(100,100,100,0.5); box-shadow: none; }
+      50% { opacity: 0.5; transform: translateY(-15px) scale(1.5); background: rgba(150,150,150,0.3); box-shadow: none; filter: blur(2px); }
+      100% { opacity: 0; transform: translateY(-30px) scale(2); background: transparent; box-shadow: none; filter: blur(4px); }
+    }
+    
+    .topping-item {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: 1.8rem;
+      filter: drop-shadow(0 3px 2px rgba(0,0,0,0.25));
+      pointer-events: none;
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+    @keyframes popIn {
+      0% { transform: translate(-50%, -50%) scale(0); }
+      100% { transform: translate(-50%, -50%) scale(1); }
+    }
+    
+    .candle-stick {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      width: 10px;
+      height: 40px;
+      background: repeating-linear-gradient(45deg, #FFFBF0, #FFFBF0 5px, #FDC9CF 5px, #FDC9CF 10px);
+      border-radius: 5px;
+      border: 1.5px solid #634E45;
+      pointer-events: none;
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      box-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    }
+    .candle-stick .flame {
+      width: 14px; height: 22px;
+      position: absolute; top: -20px; left: -3.5px;
+    }
+
+    /* 편지 글씨 깨짐 방지를 위한 노멀 폰트 강제 적용 */
+    .letter-text {
+        font-weight: 400 !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#FDC9CF] selection:text-[#634E45]">
+
+  <section id="gate-screen" class="fixed inset-0 bg-[#FAF5EB] z-50 flex flex-col justify-center items-center px-6 text-center transition-all duration-1000">
+    <div class="space-y-6 max-w-sm relative">
+      <div class="text-5xl animate-bounce mb-2">💝</div>
+      
+      <h2 class="text-3xl font-black text-[#634E45] leading-snug tracking-tight">
+        오늘 우리의 <span class="text-[#F7B1B9] border-b-4 border-[#FDC9CF] rounded-sm">1주년</span>을<br>진심으로 축하해!
+      </h2>
+      <p class="text-base text-[#634E45]/85 leading-relaxed px-4">
+        너한테 내 마음을 어떻게 표현할까 고민하다가<br>내가 직접 만들어봤어 헤헤<br>코딩 배운 거 어디 안 가누 ㅎㅎ
+      </p>
+
+      <div class="pt-6">
+        <button onclick="unlockGate()" class="w-16 h-16 bg-[#FDC9CF] hover:bg-[#F7B1B9] rounded-full flex items-center justify-center text-white shadow hover:scale-110 active:scale-95 transition-all mx-auto border-2 border-[#634E45]/15">
+          <i data-lucide="heart" class="w-6 h-6 text-white fill-white"></i>
+        </button>
+        <span class="block text-sm text-[#634E45]/60 font-bold mt-4 tracking-widest animate-pulse">터치해서 들어가기</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="hidden opacity-0 flex-grow max-w-md w-full mx-auto px-5 py-6 flex flex-col justify-start items-center space-y-8 transition-all duration-1000">
+    
+    <div class="text-center space-y-1 w-full mt-2">
+      <p class="text-sm text-[#F7B1B9] tracking-wider font-extrabold">2025.06.01 ~ </p>
+      <h1 class="text-3xl font-black text-[#634E45] tracking-wider">Happy 1st Anniversary!</h1>
+    </div>
+
+    <!-- D-day Panel -->
+    <section class="w-full">
+      <div class="diary-panel p-6 text-center border-2 border-[#CBB5A1] relative">
+        <p class="text-xs text-[#634E45]/80 font-bold tracking-wider mb-2">KH ❤︎ JH</p>
+        
+        <div class="flex justify-center items-baseline gap-1">
+          <span class="text-6xl font-black text-[#F7B1B9] drop-shadow-[1.5px_1.5px_0px_#634E45] tracking-wide" id="dday-plate">364</span>
+          <span class="text-lg font-bold text-[#634E45]">일째</span>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2 mt-4 border-t border-dashed border-[#CBB5A1] pt-4 text-center text-[#634E45]">
+          <div>
+            <span class="block text-xl font-bold" id="live-d">00</span>
+            <span class="text-[10px] text-[#634E45]/75">일</span>
+          </div>
+          <div>
+            <span class="block text-xl font-bold" id="live-h">00</span>
+            <span class="text-[10px] text-[#634E45]/75">시간</span>
+          </div>
+          <div>
+            <span class="block text-xl font-bold" id="live-m">00</span>
+            <span class="text-[10px] text-[#634E45]/75">분</span>
+          </div>
+          <div>
+            <span class="block text-xl font-bold" id="live-s">00</span>
+            <span class="text-[10px] text-[#634E45]/75">초</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="w-full relative flex flex-col items-center my-6" id="anniversary-cake-section">
+        <div class="relative w-[300px] h-[260px] mx-auto perspective-1000 mt-2 mb-8">
+            <div class="absolute top-[140px] left-[-10px] w-[320px] h-[100px] bg-[#FAF5EB] border-2 border-[#CBB5A1] rounded-[50%] shadow-[0_15px_25px_rgba(99,78,69,0.15)] z-0"></div>
+            <div class="absolute top-[145px] left-[10px] w-[280px] h-[90px] bg-white rounded-[50%] z-0 border border-gray-100 shadow-[inset_0_0_15px_rgba(0,0,0,0.05)]"></div>
+            <div id="cake-whole" class="absolute top-0 left-0 w-full h-full z-10 origin-bottom">
+                <div class="w-[300px] h-[260px] relative pointer-events-none">
+                    <div class="absolute top-[175px] left-[15px] w-[270px] h-[30px] bg-black/10 rounded-[50%] blur-[5px] z-0"></div>
+                    <div class="absolute top-[80px] left-[10px] w-[280px] h-[110px] bg-[#FFF0F3] border-x-2 border-b-2 border-[#F7B1B9] shadow-inner" style="border-radius: 0 0 50% 50% / 0 0 45px 45px;"></div>
+                    <div class="absolute top-[80px] left-[10px] w-[280px] h-[90px] bg-[#E5B5B8] border-x-2 border-b-2 border-[#F7B1B9]" style="border-radius: 0 0 50% 50% / 0 0 45px 45px;"></div>
+                    <div class="absolute top-[80px] left-[10px] w-[280px] h-[75px] bg-[#FFF0F3] border-x-2 border-b-2 border-[#F7B1B9]" style="border-radius: 0 0 50% 50% / 0 0 45px 45px;"></div>
+                    <div class="absolute top-[80px] left-[10px] w-[280px] h-[55px] bg-[#E5B5B8] border-x-2 border-b-2 border-[#F7B1B9]" style="border-radius: 0 0 50% 50% / 0 0 45px 45px;"></div>
+                    <div class="absolute top-[80px] left-[10px] w-[280px] h-[30px] bg-[#FFF0F3] border-x-2 border-b-2 border-[#F7B1B9]" style="border-radius: 0 0 50% 50% / 0 0 45px 45px;"></div>
+                    <div class="absolute top-[35px] left-[10px] w-[280px] h-[90px] bg-[#FFF0F3] rounded-[50%] border-2 border-[#F7B1B9] cake-surface z-20 shadow-[inset_0_-8px_15px_rgba(247,177,185,0.3)]">
+                        <div class="absolute top-[45px] left-[140px] transform -translate-x-1/2 -translate-y-full z-10 flex flex-col items-center">
+                            <div class="relative w-16 h-14 flex items-center justify-center hover:scale-105 transition-transform drop-shadow-[0_4px_3px_rgba(0,0,0,0.2)]">
+                                <svg viewBox="0 0 24 24" class="absolute inset-0 w-full h-full text-[#5C3A21]" fill="currentColor">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                                <span class="relative z-10 text-[#FDC9CF] font-black text-xl tracking-widest pb-1.5 drop-shadow-sm" style="font-family: 'Comic Sans MS', cursive;">1st</span>
+                            </div>
+                            <div class="w-1.5 h-7 bg-[#4a2e1b] -mt-2 rounded-b-md shadow-sm border border-[#3d2412] z-0 relative"></div>
+                        </div>
+                    </div>
+                    <div class="absolute top-[79px] left-[10px] w-[280px] h-[100px] z-25 pointer-events-none filter drop-shadow-[0_4px_3px_rgba(247,177,185,0.4)]">
+                        <svg viewBox="0 0 280 100" class="w-full h-full">
+                            <path d="M 0 3 C 0 18, 5 38, 15 38 C 25 38, 30 18, 40 21 C 50 24, 55 63, 70 63 C 85 63, 90 48, 100 51 C 110 54, 120 88, 135 88 C 150 88, 160 53, 170 53 C 180 53, 190 78, 205 78 C 220 78, 225 38, 240 38 C 255 38, 265 58, 272 58 C 277 58, 280 23, 280 3 A 140 45 0 0 1 0 3 Z" fill="#E5B5B8" opacity="0.6"/>
+                            <path d="M 0 0 C 0 15, 5 35, 15 35 C 25 35, 30 15, 40 18 C 50 21, 55 60, 70 60 C 85 60, 90 45, 100 48 C 110 51, 120 85, 135 85 C 150 85, 160 50, 170 50 C 180 50, 190 75, 205 75 C 220 75, 225 35, 240 35 C 255 35, 265 55, 272 55 C 277 55, 280 20, 280 0 A 140 45 0 0 1 0 0 Z" fill="#FFF0F3" />
+                        </svg>
+                    </div>
+                    <div id="toppings-container" class="absolute top-[35px] left-[10px] w-[280px] h-[90px] z-30"></div>
+                </div>
+            </div>
+            <div id="cake-interaction-layer" class="absolute top-[35px] left-[10px] w-[280px] h-[90px] rounded-[50%] z-40 cursor-crosshair touch-none" onclick="handleCakeClick(event)"></div>
+        </div>
+
+        <div class="flex gap-3 mb-4 bg-[#DEE5ED] p-2.5 rounded-2xl border-2 border-[#CBB5A1] shadow-sm z-20">
+            <button onclick="setTool('🍓')" class="tool-btn w-12 h-12 rounded-xl bg-white border-[3px] border-[#FDC9CF] hover:bg-[#FDC9CF]/20 text-2xl shadow-sm transition-transform active:scale-90 flex items-center justify-center" id="tool-🍓">🍓</button>
+            <button onclick="setTool('🍒')" class="tool-btn w-12 h-12 rounded-xl bg-white border-[3px] border-transparent hover:bg-[#FDC9CF]/20 text-2xl shadow-sm transition-transform active:scale-90 flex items-center justify-center" id="tool-🍒">🍒</button>
+            <button onclick="setTool('🫐')" class="tool-btn w-12 h-12 rounded-xl bg-white border-[3px] border-transparent hover:bg-[#FDC9CF]/20 text-2xl shadow-sm transition-transform active:scale-90 flex items-center justify-center" id="tool-🫐">🫐</button>
+            <button onclick="setTool('candle')" class="tool-btn w-12 h-12 rounded-xl bg-white border-[3px] border-transparent hover:bg-[#FDC9CF]/20 text-2xl shadow-sm transition-transform active:scale-90 flex items-center justify-center" id="tool-candle">🕯️</button>
+        </div>
+        <p class="text-[10px] text-[#634E45]/60 mb-6 font-bold">👆 토핑을 선택하고 케이크 위를 터치해바</p>
+
+        <div class="w-full max-w-[340px] flex flex-row items-start gap-2 z-20 relative">
+            <div class="relative flex-1 h-[52px]">
+                <input type="text" id="cake-wish-input" placeholder="1주년 기념 소원을 적어주세여 " class="absolute inset-0 w-full h-full text-left pl-4 pr-9 rounded-xl border-2 border-[#CBB5A1] bg-white text-[#634E45] focus:outline-none focus:border-[#F7B1B9] focus:ring-2 focus:ring-[#FDC9CF]/50 shadow-sm placeholder:text-[#CBB5A1] font-bold transition-all text-sm">
+                <i data-lucide="heart" class="absolute right-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-[#F7B1B9] pointer-events-none"></i>
+            </div>
+            <button onclick="blowCandles()" id="blow-btn" class="flex-shrink-0 px-4 h-[52px] bg-[#CBB5A1] hover:bg-[#bca693] text-[#634E45] font-black rounded-xl border-2 border-[#634E45] shadow-[0_4px_0_#634E45] transition-all active:translate-y-[4px] active:shadow-none flex justify-center items-center gap-1.5 text-sm">
+                <i data-lucide="wind" class="w-4 h-4"></i> 촛불 불기
+            </button>
+        </div>
+
+        <!-- 촛불 분 뒤 나타나는 소원 결과창 -->
+        <div id="wish-result-container" class="hidden w-full max-w-[340px] mt-6 p-4 bg-white/80 border-2 border-[#F7B1B9] rounded-2xl text-center shadow-[0_4px_15px_rgba(247,177,185,0.2)] relative transition-all duration-500 transform scale-95 opacity-0">
+            <span class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-[#FFF0F3] px-3 py-0.5 text-[11px] text-[#F7B1B9] font-black rounded-full border border-[#FDC9CF] whitespace-nowrap shadow-sm">
+                우리가 빈 1주년 소원
+            </span>
+            <div id="wish-result-text" class="w-full mt-2"></div>
+        </div>
+
+    </section>
+
+    <div class="w-full h-12"></div>
+
+    <section class="w-full">
+      <div class="diary-panel p-5 text-center space-y-4 border-2 border-[#CBB5A1] relative">
+        <div>
+          <h3 class="text-lg font-bold text-[#634E45]">1주년 기념 쿠폰 뽑기입니다 🎟️</h3>
+          <p class="text-xs text-[#634E45]/75">쿠폰 5개 만들었는데 다 뽑아봥 ㅎㅎ</p>
+        </div>
+
+        <div class="w-64 h-80 mx-auto flex flex-col items-center justify-between relative" id="gacha-machine-body">
+          <div class="w-20 h-6 bg-[#F7B1B9] rounded-t-full border-3 border-[#634E45] relative z-20 flex justify-center shadow-sm">
+            <div class="w-4 h-4 bg-[#634E45] rounded-full absolute -top-2"></div>
+          </div>
+          <div class="w-48 h-48 rounded-full border-4 border-[#634E45] bg-white/40 -mt-2 z-10 relative overflow-hidden flex items-end justify-center pb-2 px-3" id="gumball-dome">
+            <div class="absolute top-4 left-6 w-10 h-10 rounded-full border-t-2 border-l-2 border-white/60 pointer-events-none"></div>
+            <div class="w-full h-full relative" id="capsule-pile-container"></div>
+          </div>
+          <div class="w-44 h-32 bg-[#F7B1B9] rounded-t-3xl rounded-b-xl border-4 border-[#634E45] -mt-6 relative z-10 flex flex-col justify-between p-3.5">
+            <div class="bg-[#FFFBF0] w-full py-1 rounded border border-[#634E45] relative flex flex-col items-center justify-center">
+              <div id="gacha-lever" onclick="pullGachaLever()" class="w-10 h-10 bg-[#DEE5ED] rounded-full border-2 border-[#634E45] flex items-center justify-center cursor-pointer shadow hover:border-white transition-all transform active:scale-95">
+                <div class="w-3 h-8 bg-[#634E45] rounded-full"></div>
+              </div>
+              <span class="text-[9px] text-[#634E45] font-bold mt-1 tracking-widest uppercase font-sans">TURN</span>
+            </div>
+            <div class="w-12 h-8 bg-[#634E45] rounded-t-lg mx-auto relative flex items-center justify-center">
+              <div class="w-8 h-5 bg-[#FFFBF0] border border-[#634E45] rounded-t"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="drop-capsule-zone" class="hidden py-4 flex flex-col items-center justify-center">
+          <p class="text-xs text-[#634E45] font-bold mb-2 animate-bounce">🎈 캡슐을 눌러보세여!!!</p>
+          <button onclick="crackCapsule()" id="gacha-capsule" class="w-14 h-14 border-2 border-[#634E45] rounded-full flex items-center justify-center transform active:scale-90 transition-all capsule-drop shadow-md">
+            <i data-lucide="heart" class="w-6 h-6 text-white fill-white animate-pulse"></i>
+          </button>
+        </div>
+
+        <div id="gacha-coupon-result" class="hidden transition-all duration-1000">
+          <div class="relative p-4 rounded-2xl shadow border-2 border-[#634E45] text-left overflow-hidden min-h-[120px] flex flex-col justify-between" id="coupon-ticket-box">
+            <div class="absolute -left-3 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-[#FFFBF0] rounded-full border-2 border-[#634E45]"></div>
+            <div class="absolute -right-3 top-1/2 transform -translate-y-1/2 w-6 h-6 bg-[#FFFBF0] rounded-full border-2 border-[#634E45]"></div>
+            <div class="flex justify-between items-start border-b-2 border-dashed border-[#634E45]/20 pb-2 mb-2 px-3">
+              <span class="text-xs font-bold text-[#634E45]">Our 1st Anniversary</span>
+              <span class="text-[10px] bg-[#FFFBF0] text-[#634E45] font-extrabold px-1.5 py-0.5 rounded border border-[#634E45]">기한:평생</span>
+            </div>
+            <div class="px-3 py-1">
+              <h4 id="coupon-title" class="text-lg font-black text-[#634E45]">뽀뽀100번 ㅋㅋ 💋</h4>
+              <p id="coupon-desc" class="text-xs text-[#634E45]/85 mt-1">미안한데 이 쿠폰은 무제한임 ㅎㅎ 마니써줘</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full h-12"></div>
+
+    <section class="w-full space-y-4">
+      <div class="text-center">
+        <h3 class="text-lg font-bold text-[#634E45]">우리가 찍은 사진들 🎞️</h3>
+        <p class="text-xs text-[#634E45]/70">ㅠ.ㅠ 너무 추억이다</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3">
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/Qyiqacj.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.05.23</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/LTE29ic.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.06.01</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/DldcNCV.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.07.26</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/azw6lGH.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.08.09</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/1AuvSdV.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.09.06</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/yJSZofA.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.11.16</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/BCMEFFe.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.11.29</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/bTQLZMd.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.12.25</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/FyqmowQ.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2025.12.27</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/i3jZwqB.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2026.01.18</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/1cr81Te.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2026.02.05</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/xlfYcXJ.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2026.02.15</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/iggGKGo.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2026.03.07</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/v1CPVL2.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2026.03.13</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/lOmn5e3.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2026.03.27</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/NnhFtyS.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2026.04.11</p></div>
+        <div class="relative pt-3"><div class="masking-tape-small"></div><div class="aspect-[1/3] bg-white p-1 rounded-sm shadow-md border border-[#CBB5A1] flex items-center justify-center overflow-hidden"><img src="https://i.imgur.com/BFo4Xxn.jpeg" class="w-full h-full object-contain"></div><p class="text-[9px] text-center mt-1 text-[#634E45]/80 font-bold">2026.05.03</p></div>
+        
+        <div class="relative pt-3">
+          <div class="aspect-[1/3] bg-gray-100 rounded-sm border-2 border-dashed border-[#CBB5A1] flex items-center justify-center">
+            <span class="text-[10px] text-[#CBB5A1] font-bold">D-DAY!</span>
+          </div>
+          <p class="text-[9px] text-center mt-1 text-[#CBB5A1] font-bold">2026.06.01</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="w-full h-32 flex flex-col items-center justify-center gap-3 opacity-40 my-4">
+      <div class="w-1.5 h-1.5 bg-[#CBB5A1] rounded-full"></div>
+      <div class="w-1.5 h-1.5 bg-[#CBB5A1] rounded-full"></div>
+      <div class="w-1.5 h-1.5 bg-[#CBB5A1] rounded-full"></div>
+    </div>
+
+    <section class="w-full text-center space-y-3 mb-10">
+      <div class="text-center">
+        <h3 class="text-base font-bold text-[#634E45] flex items-center justify-center gap-1.5">
+          💌 마지막으로 제 편지를 읽어주세여
+        </h3>
+        <p class="text-xs text-[#634E45]/70">아래 핑크색 봉투를 눌러서 열어바 ㅎㅎ</p>
+        </div>
+
+        <div class="w-full h-48 flex items-center justify-center relative my-2">
+          <div id="envelope-body" onclick="openSecretLetter()" class="w-72 h-44 bg-[#FDC9CF] rounded-b-2xl shadow-sm border-2 border-[#634E45]/20 relative cursor-pointer transform hover:scale-105 transition-all duration-300 flex items-center justify-center">
+            <div id="envelope-lid" class="absolute top-0 left-0 w-full h-24 bg-[#f8adb7] rounded-t-xl" style="clip-path: polygon(0 0, 50% 100%, 100% 0); transform-origin: top; transition: all 0.6s;"></div>
+            <div id="sealing-wax" class="absolute z-40 bg-[#FFFBF0] text-[#FDC9CF] rounded-full p-3.5 shadow-md border-2 border-[#CBB5A1] hover:scale-110 active:scale-90 transition-transform">
+              <i data-lucide="heart" class="w-5 h-5 fill-[#FDC9CF]"></i>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#634E45]/5 to-transparent rounded-b-2xl pointer-events-none"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 편지 내용 모달 (글꼴 깨짐을 막기 위해 font-medium 제거 후 letter-text 클래스 추가) -->
+      <div id="letter-modal" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm hidden items-center justify-center p-4 transition-all duration-500 opacity-0">
+        <div class="bg-[#FFFBF0] text-[#634E45] w-full max-w-sm p-6 rounded-3xl shadow-2xl border-3 border-[#634E45] text-left relative transform scale-95 transition-transform duration-500" id="letter-modal-card">
+          <button onclick="closeSecretLetter()" class="absolute top-4 right-4 text-[#634E45]/70 hover:text-[#F7B1B9] hover:scale-110 active:scale-90 transition-all focus:outline-none z-50" aria-label="닫기">
+            <i data-lucide="x" class="w-6 h-6"></i>
+          </button>
+          <div class="text-center pb-3 border-b-2 border-dashed border-[#FDC9CF] mb-4 pr-6">
+            <span class="text-[#F7B1B9] text-xs font-bold tracking-wide">Our 1st Anniversary</span>
+            <h3 class="font-bold text-[#634E45] text-xl mt-0.5">사랑하는 강현이에게 💖</h3>
+          </div>
+          <p class="letter-text text-base leading-relaxed text-[#634E45]/90 whitespace-pre-wrap max-h-[50vh] overflow-y-auto pr-1">
+강현아 안녕! 나 지후야. 
+우리가 만난 지 벌써 1년이 되었네. 편지를 쓰려고 우리의 지난 시간들을 한 번 돌아봤어. 학교에서 널 처음 보고 어색하게 인사했던 날, 네가 처음 마음을 고백해 줘서 엄청 행복했던 날, 학교에서 같이 공부하던 날.. 이런 날들이 아직도 생생하게 기억나는데, 벌써 1년이 지났다는 게 잘 안 믿긴다.
+
+근데 너랑 함께한 시간은 나한테 그것보다 훨씬 컸던 것 같아. 너랑 사귀면서 처음 겪어보는 감정들도 많았고, 처음 해보는 경험들도 정말 많았어. 누군가를 이렇게 많이 좋아해 본 적도 처음이었고, 그래서 낯설고 혼란스러운 감정들도 많이 느껴봤어. 하지만 너 덕분에 그런 감정들을 이해하고 표현하는 법도 조금씩 배워갈 수 있었던 것 같아. 이런 특별하고 소중한 것들을 느끼게 해 준 너 덕분에 나는 더 좋은 사람이 되어 가고 있는 것 같아. 고마워.
+
+사계절 동안 곁에서 함께한 너는 정말 다정하고 멋있는 사람이었어. 봄처럼 내 일상을 따뜻하게 만들어준 너 덕분에 나는 하루하루가 더 행복해졌어. 또 네가 여름처럼 밝게 웃어 주고 가을처럼 진중하게 마음을 표현해 줄 때마다 나는 온전히 사랑받는 기분을 느끼고 있어. 너무 고마워 헤헤 앞으로 겨울처럼 추운 순간이 찾아올지도 모르지만 그런 순간에도 언제나 내 손을 따뜻하게 잡아 줄 거라고 믿어.
+
+예전과는 다르게 우리 관계가 깊어지면서 다투는 일도 많아지고 서운한 일도 생겼지만, 사실 행복했던 순간들만 소중한 건 아닌 것 같아. 그런 순간마다 네가 항상 진지하게 내 이야기를 들어 준 덕분에 잘 풀어나갈 수 있었고 그 과정에서 우리가 더 단단해질 수 있었어. 그래서 앞으로 어떤 일이 있더라도 지금처럼 서로 이해하고 대화하면서 오래 함께하고 싶어.
+
+벌써 1년이라는 시간을 함께 보냈는데, 나는 아직도 너랑 같이 해보고 싶은 게 너무 많아. 앞으로 시간이 지나도 너랑 함께 예쁜 추억 만들고 싶어.
+
+너두 알겠지만 넌 나한테 정말 소중한 존재야. 앞으로도 그랬으면 좋겠어. 지금처럼 서로의 가장 소중한 사람으로 오래 함께하장 ㅎㅎ 오늘 1주년 너무너무 축하하고, 앞으로도 잘 부탁해!! 
+세상에서 제일 사랑해 💖😍
+          </p>
+          <div class="text-right mt-5 text-sm text-[#F7B1B9] font-bold">
+            지후가 💌
+          </div>
+        </div>
+      </div>
+      
+      <div class="text-center pt-8 pb-10 w-full">
+        <button onclick="copyMySiteLink()" class="px-5 py-2.5 bg-white hover:bg-[#DEE5ED]/35 border-2 border-[#634E45]/40 rounded-full text-xs font-semibold tracking-wide transition-all inline-flex items-center gap-1.5 text-[#634E45] shadow-sm">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i> 주소 복사하기
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full py-4 text-center text-xs text-[#634E45]/60 bg-white/40 border-t border-[#DEE5ED]">
+    made by jh👽
+  </footer>
+
+  <div id="toast-banner" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 bg-[#FFFBF0] border-2 border-[#634E45] text-[#634E45] px-4 py-2.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-2 opacity-0 transition-all duration-300 pointer-events-none z-50">
+    <i data-lucide="heart" class="w-3.5 h-3.5 text-[#FDC9CF]"></i>
+    <span id="toast-text">알림</span>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    const startDate = new Date("2025-06-01T00:00:00"); 
+
+    function liveCountdown() {
+      const now = new Date();
+      const diffMs = now - startDate;
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+      document.getElementById('dday-plate').innerText = totalDays + 1;
+      document.getElementById('live-d').innerText = totalDays; 
+      document.getElementById('live-h').innerText = String(hours).padStart(2, '0');
+      document.getElementById('live-m').innerText = String(minutes).padStart(2, '0');
+      document.getElementById('live-s').innerText = String(seconds).padStart(2, '0');
+    }
+    setInterval(liveCountdown, 1000);
+    liveCountdown();
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-text');
+      text.innerText = msg;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      lucide.createIcons();
+      setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2500);
+    }
+
+    function unlockGate() {
+      const gate = document.getElementById('gate-screen');
+      const main = document.getElementById('main-content');
+      confetti({ particleCount: 150, spread: 80, origin: { y: 0.5 }, colors: ['#FDC9CF', '#DEE5ED', '#FFFBF0'] });
+      gate.classList.add('opacity-0', 'scale-110', 'pointer-events-none');
+      setTimeout(() => {
+        gate.classList.add('hidden');
+        main.classList.remove('hidden');
+        setTimeout(() => {
+          main.classList.remove('opacity-0');
+          main.classList.add('opacity-100');
+        }, 100);
+      }, 1000);
+      showToast("😍 1주년 너무 축하해!");
+    }
+
+    let activeToppingTool = '🍓';
+
+    function setTool(tool) {
+        activeToppingTool = tool;
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.classList.remove('border-[#FDC9CF]');
+            btn.classList.add('border-transparent');
+        });
+        document.getElementById(`tool-${tool}`).classList.remove('border-transparent');
+        document.getElementById(`tool-${tool}`).classList.add('border-[#FDC9CF]');
+    }
+
+    function handleCakeClick(event) {
+        const rect = event.target.getBoundingClientRect();
+        let clientX = event.clientX;
+        let clientY = event.clientY;
+        if(event.touches && event.touches.length > 0) {
+            clientX = event.touches[0].clientX;
+            clientY = event.touches[0].clientY;
+        }
+        
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const dx = x - 140;
+        const dy = y - 45;
+        if ((dx*dx)/(140*140) + (dy*dy)/(45*45) > 1) return;
+        createToppingElement(x, y, activeToppingTool);
+    }
+
+    function createToppingElement(x, y, type) {
+        const el = document.createElement('div');
+        el.style.left = `${x}px`;
+        el.style.top = `${y}px`;
+        
+        if (type === 'candle') {
+            el.className = 'candle-stick';
+            el.innerHTML = '<div class="flame active-flame"></div>';
+        } else {
+            el.className = 'topping-item';
+            el.innerText = type;
+        }
+        
+        document.getElementById('toppings-container').appendChild(el);
+        if ('vibrate' in navigator) navigator.vibrate(20);
+    }
+
+    function blowCandles() {
+        const wishInput = document.getElementById('cake-wish-input').value;
+        if(wishInput.trim() === "") {
+            showToast("먼저 소원을 적어주세여");
+            document.getElementById('cake-wish-input').focus();
+            return;
+        }
+        const flames = document.querySelectorAll('.active-flame');
+        if (flames.length === 0) {
+            showToast("먼저 초를 꽂아주세여");
+            return;
+        }
+        
+        // 촛불 끄기 애니메이션 적용
+        flames.forEach(flame => {
+            flame.classList.remove('active-flame');
+            flame.classList.add('blown-out');
+        });
+        showToast("소원 접수 완 ㅎㅎ 💖");
+        confetti({ particleCount: 80, spread: 70, origin: { y: 0.65 }, colors: ['#FDC9CF', '#F7B1B9', '#FFFBF0'], zIndex: 100 });
+        
+        // 소원 결과창 표시
+        const wishResultContainer = document.getElementById('wish-result-container');
+        const resultHTML = `
+          <div class="flex flex-col gap-2 text-left">
+            <div class="bg-[#FFF0F3]/90 px-3 py-2.5 rounded-xl border border-[#FDC9CF] shadow-sm">
+              <span class="text-[#F7B1B9] font-black text-sm mr-1">지후:</span> 
+              <span class="text-[#634E45] text-sm font-bold">앞으로도 지금처럼 오래 함께하자! </span>
+            </div>
+            <div class="bg-white/90 px-3 py-2.5 rounded-xl border border-[#CBB5A1] shadow-sm">
+              <span class="text-[#CBB5A1] font-black text-sm mr-1">강현:</span> 
+              <span class="text-[#634E45] text-sm font-bold">${wishInput}</span>
+            </div>
+          </div>
+        `;
+        document.getElementById('wish-result-text').innerHTML = resultHTML;
+        wishResultContainer.classList.remove('hidden');
+        
+        setTimeout(() => {
+            wishResultContainer.classList.remove('opacity-0', 'scale-95');
+            wishResultContainer.classList.add('opacity-100', 'scale-100');
+        }, 50);
+
+        // 버튼과 인풋 비활성화
+        document.getElementById('cake-wish-input').disabled = true;
+        const blowBtn = document.getElementById('blow-btn');
+        blowBtn.disabled = true;
+        blowBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        blowBtn.classList.remove('active:translate-y-[4px]', 'active:shadow-none');
+    }
+
+    document.getElementById('cake-interaction-layer').addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        handleCakeClick(e);
+    }, { passive: false });
+
+    function openSecretLetter() {
+      const modal = document.getElementById('letter-modal');
+      const modalCard = document.getElementById('letter-modal-card');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      confetti({ particleCount: 85, spread: 60, origin: { y: 0.5 }, colors: ['#FDC9CF', '#DEE5ED', '#634E45'] });
+      setTimeout(() => {
+        modal.classList.remove('opacity-0');
+        modal.classList.add('opacity-100');
+        modalCard.style.transform = "scale(1)";
+      }, 50);
+    }
+
+    function closeSecretLetter() {
+      const modal = document.getElementById('letter-modal');
+      const modalCard = document.getElementById('letter-modal-card');
+      modalCard.style.transform = "scale(0.95)";
+      modal.classList.remove('opacity-100');
+      modal.classList.add('opacity-0');
+      setTimeout(() => {
+        modal.classList.remove('flex');
+        modal.classList.add('hidden');
+      }, 500);
+    }
+
+    const ballContainer = document.getElementById('capsule-pile-container');
+    const couponColors = ["#FDC9CF", "#DEE5ED", "#CBB5A1", "#FAF5EB", "#F7B1B9"];
+    const spacedCoordinates = [
+      { bottom: 4, left: 16 }, { bottom: 2, left: 33 }, { bottom: 1, left: 50 }, { bottom: 2, left: 67 }, { bottom: 4, left: 84 },
+      { bottom: 16, left: 24 }, { bottom: 14, left: 41 }, { bottom: 14, left: 59 }, { bottom: 16, left: 76 },
+      { bottom: 28, left: 18 }, { bottom: 25, left: 34 }, { bottom: 24, left: 50 }, { bottom: 25, left: 66 }, { bottom: 28, left: 82 },
+      { bottom: 39, left: 29 }, { bottom: 37, left: 49 }, { bottom: 39, left: 70 }
+    ];
+
+    function shuffleArray(array) {
+      const newArr = [...array];
+      for (let i = newArr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+      }
+      return newArr;
+    }
+
+    const shuffledCoords = shuffleArray(spacedCoordinates);
+    let colorPool = [];
+    for (let i = 0; i < shuffledCoords.length; i++) { colorPool.push(couponColors[i % couponColors.length]); }
+    colorPool = shuffleArray(colorPool);
+
+    const gumballElements = [];
+    shuffledCoords.forEach((coord, i) => {
+      const ball = document.createElement('div');
+      ball.className = "gumball float-capsule absolute"; 
+      ball.style.backgroundColor = colorPool[i];
+      ball.innerHTML = `<div class="w-full h-full flex items-center justify-center text-white/75 text-sm select-none">♥</div>`;
+      const randomRot = Math.floor(Math.random() * 360);
+      ball.style.setProperty('--rot', `${randomRot}deg`);
+      ball.style.animationDelay = `${(i * 0.15).toFixed(2)}s`;
+      ball.style.setProperty('--tx1', `${Math.floor(Math.random() * 30) - 15}px`);
+      ball.style.setProperty('--ty1', `${Math.floor(Math.random() * 25) - 35}px`);
+      ball.style.setProperty('--tx2', `${Math.floor(Math.random() * 30) - 15}px`);
+      ball.style.setProperty('--ty2', `${Math.floor(Math.random() * 25) - 40}px`);
+      ball.style.setProperty('--tx3', `${Math.floor(Math.random() * 30) - 15}px`);
+      ball.style.setProperty('--ty3', `${Math.floor(Math.random() * 25) - 35}px`);
+      ball.style.setProperty('--tx4', `${Math.floor(Math.random() * 30) - 15}px`);
+      ball.style.setProperty('--ty4', `${Math.floor(Math.random() * 25) - 40}px`);
+      ball.style.setProperty('--tx5', `${Math.floor(Math.random() * 25) - 12}px`);
+      ball.style.setProperty('--ty5', `${Math.floor(Math.random() * 15) - 25}px`);
+      ball.style.bottom = `${coord.bottom + (Math.random() * 1.5 - 0.75)}%`;
+      ball.style.left = `${coord.left + (Math.random() * 2 - 1)}%`;
+      ballContainer.appendChild(ball);
+      gumballElements.push(ball);
+    });
+
+    let isGachaRunning = false;
+    let selectedColor = "";
+    const couponCandidates = [
+      { title: "뽀뽀100번 ㅋㅋ 💋", desc: "미안한데 이 쿠폰은 무제한임 ㅎㅎ 마니써줘", color: "#FDC9CF" },
+      { title: "무조건삐진거풀기쿠폰 😈", desc: "이거 쓰면 삐진 거 다까먹음 ㅅㄱ", color: "#DEE5ED" },
+      { title: "소원권 🩷", desc: "원하는거다해드릴게여 ㅎㅎ", color: "#CBB5A1" },
+      { title: "결혼하기쿠폰 💍", desc: "결혼하고앂을때쓰면 ㄹㅇ결혼함", color: "#FAF5EB" },
+      { title: "왕쿠폰 👑", desc: "하루동안님이하고싶은거다하기", color: "#F7B1B9" }
+    ];
+
+    function pullGachaLever() {
+      if (isGachaRunning) return;
+      isGachaRunning = true;
+      const lever = document.getElementById('gacha-lever');
+      const machine = document.getElementById('gacha-machine-body');
+      const dropZone = document.getElementById('drop-capsule-zone');
+      const capsule = document.getElementById('gacha-capsule');
+      const resultBox = document.getElementById('gacha-coupon-result');
+      resultBox.classList.add('hidden');
+      dropZone.classList.add('hidden');
+      lever.classList.add('rotate-lever');
+      setTimeout(() => lever.classList.remove('rotate-lever'), 600);
+      machine.classList.add('joy-shake');
+      gumballElements.forEach(g => {
+        g.classList.remove('float-capsule');
+        void g.offsetWidth;
+        g.classList.add('wiggle-capsule');
+      });
+      setTimeout(() => {
+        machine.classList.remove('joy-shake');
+        gumballElements.forEach(g => {
+          g.classList.remove('wiggle-capsule');
+          void g.offsetWidth;
+          g.style.transition = "all 0.4s ease";
+          g.classList.add('float-capsule');
+        });
+      }, 650);
+      const win = couponCandidates[Math.floor(Math.random() * couponCandidates.length)];
+      selectedColor = win.color;
+      capsule.style.backgroundColor = win.color;
+      document.getElementById('coupon-ticket-box').style.backgroundColor = win.color;
+      document.getElementById('coupon-title').innerText = win.title;
+      document.getElementById('coupon-desc').innerText = win.desc;
+      setTimeout(()  => {
+        dropZone.classList.remove('hidden');
+        capsule.className = "w-14 h-14 border-2 border-[#634E45] rounded-full flex items-center justify-center transform active:scale-90 transition-all capsule-drop shadow-md";
+        isGachaRunning = false;
+        showToast("🔊 ㅃㄹ열어봐!!");
+      }, 950);
+    }
+
+    function crackCapsule() {
+      const resultBox = document.getElementById('gacha-coupon-result');
+      confetti({ particleCount: 50, spread: 60, origin: { y: 0.85 }, colors: [selectedColor, '#FAF5EB', '#634E45'] });
+      document.getElementById('drop-capsule-zone').classList.add('hidden');
+      resultBox.classList.remove('hidden');
+      showToast("🎉 축하합니다ㅎㅎ");
+    }
+
+    function copyMySiteLink() {
+      const dummy = document.createElement('input');
+      document.body.appendChild(dummy);
+      dummy.value = window.location.href;
+      dummy.select();
+      document.execCommand('copy');
+      document.body.removeChild(dummy);
+      showToast("💖 주소가 복사되었습니당");
+    }
+  </script>
+</body>
+</html>
